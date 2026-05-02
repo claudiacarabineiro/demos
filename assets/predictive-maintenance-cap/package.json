@@ -1,0 +1,23 @@
+{
+  "name": "predictive-maintenance-cap",
+  "version": "1.0.0",
+  "description": "Predictive Maintenance Backend — CAP + Socket.IO + AI Agent + Mock S/4HANA",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node srv/server.js",
+    "dev": "concurrently --names \"S4MOCK,BACKEND,UI\" --prefix-colors \"blue,green,magenta\" \"node s4mock/server.js\" \"node srv/server.js\" \"cd ui && npm run dev\"",
+    "dev:backend": "nodemon srv/server.js",
+    "build:ui": "cd ui && npm install && npm run build",
+    "start:s4mock": "node s4mock/server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

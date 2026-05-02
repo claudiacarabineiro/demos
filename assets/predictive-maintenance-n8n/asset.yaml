@@ -1,0 +1,19 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: predictive-maintenance-n8n
+  version: 1.0.1
+  description: >
+    n8n workflow — receives maintenance alert webhooks from the predictive maintenance
+    backend, routes them by severity (CRITICAL/WARNING), and sends email notifications
+    via SMTP before acknowledging the webhook.
+
+type: n8n-workflow
+
+sourceRoot: workflows
+
+provides:
+  workflows:
+    - definitionFile: maintenance-alert.n8n.json
+      name: Predictive Maintenance Alert

@@ -1,0 +1,14 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: predictive-maintenance-ai-s4hana
+  version: 1.0.1
+  description: >
+    Predictive Maintenance demo — real-time multi-sensor IoT data feeds an AI agent
+    that detects anomalies and automatically triggers SAP S/4HANA maintenance
+    notifications and work orders via an event-driven architecture.
+
+assets:
+  - ref: ./assets/predictive-maintenance-cap/asset.yaml
+  - ref: ./assets/predictive-maintenance-n8n/asset.yaml

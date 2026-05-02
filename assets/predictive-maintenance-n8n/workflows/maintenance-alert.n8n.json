@@ -1,0 +1,193 @@
+{
+    "name": "Predictive Maintenance Alert",
+    "nodes": [
+        {
+            "parameters": {
+                "httpMethod": "POST",
+                "path": "pm-alert",
+                "options": {}
+            },
+            "id": "3198485c-5742-4d5b-8dc3-bb5d0c3d7ad3",
+            "name": "Webhook",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2,
+            "position": [
+                -832,
+                272
+            ]
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "a1",
+                            "name": "alertMessage",
+                            "value": "={{ $json.body.issueType + ' on ' + $json.body.machineId }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "a2",
+                            "name": "severity",
+                            "value": "={{ ($json.body.status || 'unknown').toUpperCase() }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "a3",
+                            "name": "machineId",
+                            "value": "={{ $json.body.machineId }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "a4",
+                            "name": "notificationId",
+                            "value": "={{ $json.body.notificationId }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "a5",
+                            "name": "workOrderId",
+                            "value": "={{ $json.body.workOrderId }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "id": "f815e066-5725-4282-a226-a1d8670d466e",
+            "name": "Extract",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                -608,
+                272
+            ]
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict"
+                    },
+                    "conditions": [
+                        {
+                            "id": "c1",
+                            "leftValue": "={{ $json.severity }}",
+                            "rightValue": "CRITICAL",
+                            "operator": {
+                                "type": "string",
+                                "operation": "equals"
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "id": "5f467f3b-c21e-478d-9bff-a263f5d1cef8",
+            "name": "Is Critical",
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2,
+            "position": [
+                -384,
+                272
+            ]
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "r1",
+                            "name": "notified",
+                            "value": "critical",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "id": "00741b69-ffb3-4525-83dd-a67f0edaa179",
+            "name": "Flag Critical",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                -176,
+                160
+            ]
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "r2",
+                            "name": "notified",
+                            "value": "warning",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "id": "9291f449-b7bc-435c-8b1a-a0291cd598bc",
+            "name": "Flag Warning",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                -176,
+                400
+            ]
+        }
+    ],
+    "connections": {
+        "Webhook": {
+            "main": [
+                [
+                    {
+                        "node": "Extract",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Extract": {
+            "main": [
+                [
+                    {
+                        "node": "Is Critical",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Is Critical": {
+            "main": [
+                [
+                    {
+                        "node": "Flag Critical",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Flag Warning",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1"
+    },
+    "active": false,
+    "isArchived": false,
+    "id": "I6HvqyHlMXm0TnUH"
+}
